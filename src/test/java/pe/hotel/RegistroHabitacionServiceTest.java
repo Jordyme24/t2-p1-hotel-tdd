@@ -8,6 +8,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 
 public class RegistroHabitacionServiceTest {
@@ -58,5 +59,17 @@ public class RegistroHabitacionServiceTest {
         String mensaje = servicio.registrar("", "Carlos", FECHA_FUTURA);
 
         assertEquals("Debe ingresar los datos requeridos", mensaje);
+    }
+
+    @Test
+    @DisplayName("Caso 5: Registrar la habitación con datos válidos")
+    void shouldRegisterRoomWithValidData() {
+        LocalDate hoy = LocalDate.of(2026, 12, 3);
+        when(proveedorFecha.hoy()).thenReturn(hoy);
+
+        String mensaje = servicio.registrar("101", "Carlos", FECHA_FUTURA);
+
+        assertEquals("El registro ha sido exitoso", mensaje);
+        verify(repositorio).guardar("101", "Carlos", FECHA_FUTURA);
     }
 }
