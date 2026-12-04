@@ -16,4 +16,7 @@ dependencies {
     testImplementation 'org.mockito:mockito-junit-jupiter:5.14.2'
 }
 
-test { useJUnitPlatform() }
+test {
+    useJUnitPlatform()
+    jvmArgs '-Dnet.bytebuddy.experimental=true'
+}
