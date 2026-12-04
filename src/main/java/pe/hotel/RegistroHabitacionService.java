@@ -13,6 +13,9 @@ public class RegistroHabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
+        if (!habitacion.matches("[123][0-9]{2}")) {
+            return "Ingrese una habitación valida";
+        }
         return null;
     }
 }
