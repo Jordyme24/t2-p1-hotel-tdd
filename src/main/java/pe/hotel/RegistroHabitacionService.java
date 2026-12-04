@@ -3,6 +3,12 @@ package pe.hotel;
 import java.time.LocalDate;
 
 public class RegistroHabitacionService {
+
+    static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
+    static final String MSG_CLIENTE_INVALIDO =
+            "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+    static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
+
     private final HabitacionRepositorio repositorio;
     private final ProveedorFecha proveedorFecha;
 
@@ -13,16 +19,27 @@ public class RegistroHabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
-        if (!habitacion.matches("[123][0-9]{2}")) {
-            return "Ingrese una habitación valida";
+        if (!esHabitacionValida(habitacion)) {
+            return MSG_HABITACION_INVALIDA;
         }
-        if (cliente.chars().filter(Character::isLetter).count() < 4) {
-            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        if (!esClienteValido(cliente)) {
+            return MSG_CLIENTE_INVALIDO;
         }
-        if (!fechaReserva.isAfter(proveedorFecha.hoy())) {
-            return "Debe ingresar una fecha valida";
+        if (!esFechaValida(fechaReserva)) {
+            return MSG_FECHA_INVALIDA;
         }
         return null;
     }
 
+    private boolean esHabitacionValida(String habitacion) {
+        return habitacion.matches("[123][0-9]{2}");
+    }
+
+    private boolean esClienteValido(String cliente) {
+        return cliente.chars().filter(Character::isLetter).count() >= 4;
+    }
+
+    private boolean esFechaValida(LocalDate fechaReserva) {
+        return fechaReserva.isAfter(proveedorFecha.hoy());
+    }
 }
