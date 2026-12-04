@@ -8,6 +8,7 @@ public class RegistroHabitacionService {
     static final String MSG_CLIENTE_INVALIDO =
             "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
     static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
+    static final String MSG_CAMPOS_REQUERIDOS = "Debe ingresar los datos requeridos";
 
     private final HabitacionRepositorio repositorio;
     private final ProveedorFecha proveedorFecha;
@@ -19,6 +20,10 @@ public class RegistroHabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
+
+        if (estaEnBlanco(habitacion) || estaEnBlanco(cliente) || fechaReserva == null) {
+            return MSG_CAMPOS_REQUERIDOS;
+        }
         if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION_INVALIDA;
         }
@@ -29,6 +34,10 @@ public class RegistroHabitacionService {
             return MSG_FECHA_INVALIDA;
         }
         return null;
+    }
+
+    private boolean estaEnBlanco(String valor) {
+        return valor == null || valor.isBlank();
     }
 
     private boolean esHabitacionValida(String habitacion) {
