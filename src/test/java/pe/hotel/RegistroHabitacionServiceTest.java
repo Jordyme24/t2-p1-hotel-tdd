@@ -51,4 +51,12 @@ public class RegistroHabitacionServiceTest {
 
         assertEquals("Debe ingresar una fecha valida", mensaje);
     }
+
+    @Test
+    @DisplayName("Caso 4: Rechazar un campo en blanco")
+    void shouldRejectBlankField() {
+        String mensaje = servicio.registrar("", "Carlos", FECHA_FUTURA);
+
+        assertEquals("Debe ingresar los datos requeridos", mensaje);
+    }
 }
