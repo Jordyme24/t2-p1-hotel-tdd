@@ -7,6 +7,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 
 public class RegistroHabitacionServiceTest {
@@ -38,5 +39,16 @@ public class RegistroHabitacionServiceTest {
                 "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
                 mensaje
         );
+    }
+
+    @Test
+    @DisplayName("Caso 3: Rechazar una fecha de reserva que no es mayor a la actual")
+    void shouldRejectNonFutureReservationDate() {
+        LocalDate hoy = LocalDate.of(2026, 12, 3);
+        when(proveedorFecha.hoy()).thenReturn(hoy);
+
+        String mensaje = servicio.registrar("101", "Carlos", hoy);
+
+        assertEquals("Debe ingresar una fecha valida", mensaje);
     }
 }
