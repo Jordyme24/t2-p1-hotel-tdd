@@ -28,4 +28,15 @@ public class RegistroHabitacionServiceTest {
 
         assertEquals("Ingrese una habitación valida", mensaje);
     }
+
+    @Test
+    @DisplayName("Caso 2: Rechazar un nombre de cliente con menos de cuatro caracteres")
+    void shouldRejectShortClientName() {
+        String mensaje = servicio.registrar("101", "Ana", FECHA_FUTURA);
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                mensaje
+        );
+    }
 }
