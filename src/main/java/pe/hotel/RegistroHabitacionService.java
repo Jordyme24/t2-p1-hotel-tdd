@@ -9,6 +9,7 @@ public class RegistroHabitacionService {
             "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
     static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
     static final String MSG_CAMPOS_REQUERIDOS = "Debe ingresar los datos requeridos";
+    static final String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
 
     private final HabitacionRepositorio repositorio;
     private final ProveedorFecha proveedorFecha;
@@ -33,7 +34,8 @@ public class RegistroHabitacionService {
         if (!esFechaValida(fechaReserva)) {
             return MSG_FECHA_INVALIDA;
         }
-        return null;
+        repositorio.guardar(habitacion, cliente, fechaReserva);
+        return MSG_REGISTRO_EXITOSO;
     }
 
     private boolean estaEnBlanco(String valor) {
